@@ -2,9 +2,9 @@ package com.utn.tareas.repository;
 
 import com.utn.tareas.model.Prioridad;
 import com.utn.tareas.model.Tarea;
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.PostConstruct;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +16,8 @@ public class TareaRepository {
     private final List<Tarea> tareas = new ArrayList<>();
     private final AtomicLong idCounter = new AtomicLong();
 
-    public TareaRepository() {
+    @PostConstruct
+    public void init() {
         // Initialize with 3-5 example tasks
         save(new Tarea(null, "Hacer las compras", false, Prioridad.MEDIA));
         save(new Tarea(null, "Preparar la presentación", false, Prioridad.ALTA));
